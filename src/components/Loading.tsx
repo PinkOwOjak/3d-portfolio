@@ -10,14 +10,19 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
+  const complete = percent >= 100;
+  useEffect(() => {
+    if (!complete) return;
+    let second: number | undefined;
+    const first = window.setTimeout(() => {
       setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
+      second = window.setTimeout(() => setIsLoaded(true), 1000);
     }, 600);
-  }
+    return () => {
+      window.clearTimeout(first);
+      window.clearTimeout(second);
+    };
+  }, [complete]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -31,7 +36,7 @@ const Loading = ({ percent }: { percent: number }) => {
         }, 900);
       }
     });
-  }, [isLoaded]);
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -62,8 +67,8 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> Researcher</span> <span>Full Stack Developer</span>
-            <span> Researcher</span> <span>Full Stack Developer</span>
+            <span> Researcher</span> <span>Software Developer</span>
+            <span> Researcher</span> <span>Software Developer</span>
           </Marquee>
         </div>
         <div
@@ -92,12 +97,13 @@ const Loading = ({ percent }: { percent: number }) => {
 
 export default Loading;
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const setProgress = (setLoading: (value: number) => void) => {
   let percent: number = 0;
 
   let interval = setInterval(() => {
     if (percent <= 50) {
-      let rand = Math.round(Math.random() * 5);
+      const rand = Math.round(Math.random() * 5);
       percent = percent + rand;
       setLoading(percent);
     } else {
@@ -131,5 +137,6 @@ export const setProgress = (setLoading: (value: number) => void) => {
       }, 2);
     });
   }
-  return { loaded, percent, clear };
+  const stop = () => clearInterval(interval);
+  return { loaded, percent, clear, stop };
 };

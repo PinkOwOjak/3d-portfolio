@@ -1,136 +1,193 @@
 export const PERSONAL = {
   name: "Pranto Mollik",
-  title: "B.Tech CSE — 4th Year (8th Semester)",
-  location: "Silchar, India",
+  title: "B.Tech CSE Graduate",
+  location: "Dhaka, Bangladesh",
   email: "prantomollik2003@gmail.com",
-  phone: "+8801817642605",
-  whatsapp: "+919957992852",
+  whatsapp: "+8801817642605",
   resumeLink: "/downloads/Pranto_Resume.pdf",
   github: "https://github.com/PinkOwOjak",
+  linkedin: "https://linkedin.com/in/pranto-mollik",
 };
 
 export const ABOUT_SUMMARY =
-  "B.Tech Computer Science student at NIT Silchar with a focus on interactive apps, research, and full-stack product work. I like moving from ideas to working software and pairing strong fundamentals with practical delivery.";
+  "Computer Science graduate from NIT Silchar, now in Dhaka. I build and test software, from a train tracking Android app to machine learning services, and research security and ML, with four papers accepted at conferences.";
 
-export const EDUCATION = [
-  {
-    key: 1,
-    school: "Badda Alatunnesa Higher Secondary School",
-    year: "Graduated",
-  },
-  {
-    key: 2,
-    school: "Adamjee Cantonment College",
-    year: "Higher Secondary",
-  },
-  {
-    key: 3,
-    school: "National Institute of Technology Silchar",
-    degree: "B.Tech CSE — 4th Year (8th Sem)",
-    year: "Present",
-  },
-];
+export interface CareerEntry {
+  title: string;
+  subtitle: string;
+  period: string;
+  description: string;
+  links?: { label: string; href: string }[];
+}
 
-export const INTERNSHIPS = [
+export const CAREER: CareerEntry[] = [
   {
-    key: 1,
-    org: "Brainwave Matrix Solutions",
-    role: "Intern",
+    title: "NIT Silchar",
+    subtitle: "Research Assistant, CSE",
+    period: "2025–26",
     description:
-      "Worked on full-stack features and product prototyping.",
-    certificateLink: "/downloads/Brainwave_Certificate.pdf",
-    recommendationLink:
-      "/downloads/Brainwave_Letter_of_Recommendation.pdf",
+      "Jul 2025 – Jul 2026, under Dr. Ripon Patgiri. Trained and evaluated ML models, audited a benchmark dataset for data leakage, first-authored a cryptanalysis survey and a new defence method, and built an interactive SHA-3 visualiser.",
   },
   {
-    key: 2,
-    org: "Industrial Internship under Dr. Ripon Patgiri",
-    role: "Industrial Intern",
+    title: "Industrial Internship",
+    subtitle: "Cybersecurity & Cryptography",
+    period: "2025",
     description:
-      "Guided research/industry project with mentorship from Dr. Ripon Patgiri.",
-    certificateLink: "/downloads/Industrial_Internship_Certificate.pdf",
+      "Jun – Jul 2025, under Dr. Ripon Patgiri. Studied SHA-3 internals and visualised its round transformations.",
+    links: [
+      {
+        label: "Certificate",
+        href: "/downloads/Industrial_Internship_Certificate.pdf",
+      },
+    ],
+  },
+  {
+    title: "Brainwave Matrix Solutions",
+    subtitle: "Web Development Intern",
+    period: "2024",
+    description:
+      "Jun – Aug 2024. Built and tested a full-stack blog platform (JavaScript, Node.js, PostgreSQL) with REST APIs and user login.",
+    links: [
+      { label: "Certificate", href: "/downloads/Brainwave_Certificate.pdf" },
+      {
+        label: "Recommendation Letter",
+        href: "/downloads/Brainwave_Letter_of_Recommendation.pdf",
+      },
+    ],
+  },
+  {
+    title: "NIT Silchar",
+    subtitle: "B.Tech, Computer Science & Engineering",
+    period: "2026",
+    description:
+      "Nov 2022 – May 2026. CGPA 6.76/10, on the ICCR Suborno Jayanti Scholarship.",
+  },
+  {
+    title: "Adamjee Cantonment College",
+    subtitle: "Higher Secondary (Science)",
+    period: "2021",
+    description:
+      "HSC GPA 5.00/5.00. SSC at Badda Alatunnesa School & College, 2019, also GPA 5.00/5.00.",
   },
 ];
 
 export const RESEARCH_PAPERS = [
   {
-    key: 1,
     title:
-      "Long-Horizon Dengue Forecasting Using Machine Learning and Climatological Weather Inputs",
-    venue: "Accepted Research Paper",
-    year: "2026",
-    status: "Accepted (Publishing Soon)",
-    summary:
-      "Proposes a machine learning framework for 3, 6, and 12-month dengue forecasting using clinical and climatological features, including lagged weather indicators and epidemiological memory, with historical weather averaging for long-horizon prediction when future climate data is unavailable.",
-    abstract:
-      "Dengue fever is one of the fastest-growing vector-borne diseases and requires accurate long-horizon forecasting for preparedness and resource planning. This paper builds a machine learning framework using hospital admissions, WHO SEARO surveillance reports, and climate variables such as rainfall, temperature, humidity, soil moisture, runoff, and wind speed. A gradient-boosting regression model is trained with lagged climate features, seasonal indicators, and epidemiological memory to forecast outbreaks at 3, 6, and 12 months. When future environmental variables are unknown, the system approximates them from historical weather averages. Year-based cross-validation shows strong potential for seasonal outbreak forecasting and climate-sensitive epidemic readiness.",
-    link: "#",
+      "A Systematization of Cryptanalysis Techniques for Reduced-Round Keccak",
+    venue: "MAITRI 2026",
+    firstAuthor: true,
   },
   {
-    key: 2,
-    title: "A Systematization of Cryptanalysis Techniques for Reduced-Round Keccak",
-    venue: "Accepted Research Paper",
-    year: "2026",
-    status: "Accepted (Publishing Soon)",
-    summary:
-      "Presents a systematization of knowledge over 41 studies on reduced-round Keccak cryptanalysis, organizing differential, cube, algebraic, zero-sum, rotational, distinguishing, and automated attacks while comparing round coverage, complexity, and solver-assisted methods like MILP and SAT.",
-    abstract:
-      "Cryptographic hash functions are central to integrity, signatures, and authentication, and Keccak was standardized as SHA-3 after weaknesses in MD5 and SHA-1. This work provides a systematization of knowledge on reduced-round Keccak cryptanalysis through a structured review of 41 primary studies. It develops a taxonomy across differential, cube, algebraic, zero-sum, rotational, distinguishing, and automated attack families, then compares them by round coverage and computational cost, including machine-assisted methods based on MILP and SAT. The analysis reinforces the security margin of the full 24-round Keccak permutation while highlighting automated and learning-driven cryptanalysis as promising future directions.",
-    link: "#",
+    title:
+      "How Much of Your IoT Intrusion Detector Is Leakage? A Leakage-Safe Audit of Edge-IIoTset",
+    venue: "ICCCMLA 2026",
+    firstAuthor: true,
+  },
+  {
+    title:
+      "PolyMTD: A Moving-Target Defence for Cryptographic Primitives",
+    venue: "CICT 2026",
+    firstAuthor: true,
+  },
+  {
+    title:
+      "Long-Horizon Dengue Forecasting Using Machine Learning and Climate Data",
+    venue: "MAITRI 2026",
+    firstAuthor: false,
   },
 ];
 
-export const SKILLS = [
-  "Java",
-  "Python",
-  "C/C++",
-  "React",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "SQL",
-  "Data Structures",
-  "Algorithms",
-  "Android Development",
-  "Git",
-  "Docker",
-];
+export const SKILL_GROUPS = {
+  research: ["Python", "PyTorch", "pandas", "YOLOv8", "SHAP", "Cryptanalysis"],
+  build: [
+    "Python",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "FastAPI",
+    "PostgreSQL",
+    "Flutter",
+    "Docker",
+  ],
+};
 
-export const PROJECTS = [
+export interface Project {
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  link?: string;
+}
+
+export const PROJECTS: Project[] = [
   {
-    key: 1,
+    title: "Find My Train: Bangladesh",
+    category: "Android · Flutter · FastAPI",
+    description:
+      "Real-time Bangladesh Railway tracking app with 10K+ downloads. I built the live train map, which predicts train positions from schedules and rider GPS.",
+    image: "/images/find-my-train.svg",
+    link: "https://github.com/PinkOwOjak/find-my-br-train",
+  },
+  {
+    title: "IoT Intrusion Detection Service",
+    category: "MLOps · Python · FastAPI · Docker",
+    description:
+      "A security model served as an API, with leakage-safe features, a CI accuracy gate, automated tests and data-drift checks.",
+    image: "/images/iot-ids-mlops.svg",
+    link: "https://github.com/PinkOwOjak/iot-ids-mlops",
+  },
+  {
+    title: "RailCast-DE",
+    category: "Graph forecasting · LLM agent",
+    description:
+      "Co-authored system that forecasts German railway delays and suggests mitigation with an LLM agent. It beat every forecasting baseline and never worsened 100 simulated disruptions.",
+    image: "/images/railcast.svg",
+  },
+  {
+    title: "Self-Driving Steering Prediction",
+    category: "Deep learning · YOLOv8 · Capstone",
+    description:
+      "Team of five. I led the YOLOv8 component of the best of six pipelines tested (R² 0.875 at 31.86 FPS).",
+    image: "/images/steering.svg",
+  },
+  {
+    title: "Plyo",
+    category: "TypeScript · Web and mobile game",
+    description:
+      "Quick head-to-head games, starting with 3D Hand Cricket: play a bot, a friend on one device, or online.",
+    image: "/images/plyo.svg",
+    link: "https://github.com/PinkOwOjak/Plyo",
+  },
+  {
     title: "PolyMTD Keccak Variants",
-    desc:
-      "Research-oriented project exploring PolyMTD and Keccak variant behavior for cryptographic experimentation.",
-    tags: ["Cryptography", "Research", "Keccak"],
-    liveLink: "https://pinkowojak.github.io/PolyMTD-Keccak-Variants/",
-    repoLink: "https://github.com/PinkOwOjak/PolyMTD-Keccak-Variants",
+    category: "Cryptography · Research · Keccak",
+    description:
+      "Step-by-step visualiser of the Keccak permutation and its PolyMTD structural variants.",
     image: "/images/polymtd.png",
+    link: "https://pinkowojak.github.io/PolyMTD-Keccak-Variants/",
   },
   {
-    key: 2,
     title: "PRNG Visualizer",
-    desc:
+    category: "Visualization · Randomness · JavaScript",
+    description:
       "Interactive visualizer for comparing pseudo-random number generator behavior and output patterns.",
-    tags: ["Visualization", "Randomness", "JavaScript"],
-    liveLink: "https://pinkowojak.github.io/PRNG-Visualizer/",
-    repoLink: "https://github.com/PinkOwOjak/PRNG-Visualizer",
     image: "/images/prng-visualizer.png",
+    link: "https://pinkowojak.github.io/PRNG-Visualizer/",
   },
   {
-    key: 3,
     title: "Skincare Tracker",
-    desc:
-      "A skincare tracking project for logging routines, habits, and personal care progress over time.",
-    tags: ["Health", "Tracking", "Productivity"],
-    liveLink: "https://pinkowojak.github.io/skincare-tracker/",
-    repoLink: "https://github.com/PinkOwOjak/skincare-tracker",
+    category: "Health · Tracking · Productivity",
+    description:
+      "Track skincare routines, habits and personal care progress over time.",
     image: "/images/skincare-tracker.png",
+    link: "https://pinkowojak.github.io/skincare-tracker/",
   },
 ];
 
 export const SOCIAL_LINKS = {
   github: PERSONAL.github,
+  linkedin: PERSONAL.linkedin,
   email: `mailto:${PERSONAL.email}`,
   whatsapp: `https://wa.me/${PERSONAL.whatsapp.replace(/\D/g, "")}`,
 };

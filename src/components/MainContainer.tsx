@@ -9,6 +9,7 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -18,13 +19,24 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   );
 
   useEffect(() => {
-    const resizeHandler = () => {
+    let width = 0;
+    let timer: number | undefined;
+    // Lines only re-wrap when the width changes, so height changes are ignored.
+    const split = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
       setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
+      ScrollTrigger.refresh();
     };
-    resizeHandler();
+    const resizeHandler = () => {
+      setIsDesktopView(window.innerWidth > 1024);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(split, 250);
+    };
+    document.fonts.ready.then(split);
     window.addEventListener("resize", resizeHandler);
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener("resize", resizeHandler);
     };
   }, [isDesktopView]);

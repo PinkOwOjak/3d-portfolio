@@ -7,6 +7,9 @@ import "./styles/Navbar.css";
 import { SOCIAL_LINKS } from "../data/profile";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
+// content moves this many pixels for every pixel of scrollbar travel
+const SPEED = 1.7;
+// eslint-disable-next-line react-refresh/only-export-components
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
@@ -15,7 +18,7 @@ const Navbar = () => {
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 1.7,
-      speed: 1.7,
+      speed: SPEED,
       effects: true,
       autoResize: true,
       ignoreMobileResize: true,
@@ -24,21 +27,33 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".header ul a")
+    );
+    const onClick = (e: Event) => {
+      if (window.innerWidth <= 1024) return;
+      e.preventDefault();
+      const anchor = e.currentTarget as HTMLAnchorElement;
+      const section = document.querySelector<HTMLElement>(
+        anchor.getAttribute("data-href") as string
+      );
+      if (!section) return;
+      // offsetTop is unaffected by the sections' scroll-driven transforms
+      let top = 0;
+      for (
+        let node: HTMLElement | null = section;
+        node && node.id !== "smooth-content";
+        node = node.offsetParent as HTMLElement | null
+      ) {
+        top += node.offsetTop;
+      }
+      smoother.scrollTo(top / SPEED, true);
+    };
+    links.forEach((link) => link.addEventListener("click", onClick));
+    return () => {
+      links.forEach((link) => link.removeEventListener("click", onClick));
+      smoother.kill();
+    };
   }, []);
   return (
     <>
@@ -47,13 +62,13 @@ const Navbar = () => {
           PM
         </a>
         <a
-          href={SOCIAL_LINKS.github}
+          href={SOCIAL_LINKS.linkedin}
           className="navbar-connect"
           data-cursor="disable"
           target="_blank"
           rel="noreferrer"
         >
-          github.com/PinkOwOjak
+          linkedin.com/in/pranto-mollik
         </a>
         <ul>
           <li>

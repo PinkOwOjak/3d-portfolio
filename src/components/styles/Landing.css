@@ -206,6 +206,7 @@
 }
 
 .landing-info h3 {
+  white-space: nowrap;
   font-size: 22px;
   letter-spacing: 2px;
   font-weight: 300;

@@ -1,44 +1,41 @@
-import { useState } from "react";
 import { MdArrowOutward } from "react-icons/md";
 
 interface Props {
   image: string;
-  alt?: string;
-  video?: string;
+  alt: string;
   link?: string;
+  focusable?: boolean;
 }
 
-const WorkImage = (props: Props) => {
-  const [isVideo, setIsVideo] = useState(false);
-  const [video, setVideo] = useState("");
-  const handleMouseEnter = async () => {
-    if (props.video) {
-      setIsVideo(true);
-      const response = await fetch(`src/assets/${props.video}`);
-      const blob = await response.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      setVideo(blobUrl);
-    }
-  };
+const WorkImage = ({ image, alt, link, focusable = true }: Props) => {
+  // Without a link this renders as a plain picture, not a dead anchor.
+  const content = (
+    <>
+      {link && (
+        <div className="work-link">
+          <MdArrowOutward />
+        </div>
+      )}
+      <img src={image} alt={alt} />
+    </>
+  );
 
   return (
     <div className="work-image">
-      <a
-        className="work-image-in"
-        href={props.link}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={() => setIsVideo(false)}
-        target="_blank"
-        data-cursor={"disable"}
-      >
-        {props.link && (
-          <div className="work-link">
-            <MdArrowOutward />
-          </div>
-        )}
-        <img src={props.image} alt={props.alt} />
-        {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
-      </a>
+      {link ? (
+        <a
+          className="work-image-in"
+          href={link}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={focusable ? 0 : -1}
+          data-cursor="disable"
+        >
+          {content}
+        </a>
+      ) : (
+        <div className="work-image-in">{content}</div>
+      )}
     </div>
   );
 };

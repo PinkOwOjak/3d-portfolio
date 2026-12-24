@@ -333,3 +333,22 @@
     max-height: 250px;
   }
 }
+
+/* keep the arrows beside the dots, clear of the side icons and the pictures */
+.carousel-arrow.carousel-arrow-left,
+.carousel-arrow.carousel-arrow-right {
+  top: auto;
+  bottom: -15px;
+  transform: none;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+
+.carousel-arrow.carousel-arrow-left {
+  left: calc(50% - 150px);
+}
+
+.carousel-arrow.carousel-arrow-right {
+  right: calc(50% - 150px);
+}

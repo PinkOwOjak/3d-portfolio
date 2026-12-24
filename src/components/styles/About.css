@@ -69,3 +69,11 @@
     line-height: 2.7rem;
   }
 }
+@media only screen and (max-width: 600px) {
+  .about-me p {
+    font-size: 20px;
+    line-height: 31px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+}

@@ -242,3 +242,60 @@
     justify-content: left;
   }
 }
+
+.career-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+
+.career-links a {
+  color: var(--accentColor);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.career-papers {
+  width: 40%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.career-papers li {
+  margin-bottom: 14px;
+}
+
+.career-papers span {
+  display: block;
+  color: var(--accentColor);
+  font-size: 13px;
+}
+
+@media only screen and (max-width: 1400px) {
+  .career-papers {
+    width: 45%;
+    font-size: 14px;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .career-papers {
+    width: 100%;
+    padding-left: 10%;
+    box-sizing: border-box;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .career-papers {
+    padding-left: 5%;
+  }
+}
+
+.career-info h3 {
+  white-space: nowrap;
+}

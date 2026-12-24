@@ -391,3 +391,36 @@
     line-height: 6.8rem;
   }
 }
+@media only screen and (max-width: 550px) {
+  .what-content h3 {
+    font-size: 20px;
+  }
+}
+
+/* one-line headings leave room for every skill tag */
+.what-content h3 {
+  font-size: 28px;
+}
+
+/* text that doesn't fit a closed card fades out instead of being sliced */
+.what-content-in {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+}
+
+@media only screen and (min-width: 1025px) and (max-width: 1400px) {
+  .what-content h3 {
+    font-size: 24px;
+  }
+
+  .what-content h4,
+  .what-content h5 {
+    margin-top: 0;
+  }
+}
+
+@media only screen and (max-width: 550px) {
+  .what-content h3 {
+    font-size: 20px;
+  }
+}

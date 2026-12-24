@@ -101,3 +101,9 @@ div.resume-button span {
     margin-top: -1.5px;
   }
 }
+/* the side tab covers content on phones; the resume link is in Contact */
+@media only screen and (max-width: 600px) {
+  .resume-button {
+    display: none;
+  }
+}

@@ -81,3 +81,9 @@
     font-size: 18px;
   }
 }
+@media only screen and (max-width: 499px) {
+  .header ul {
+    flex-direction: row;
+    column-gap: 18px;
+  }
+}

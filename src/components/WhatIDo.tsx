@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SKILLS } from "../data/profile";
+import { SKILL_GROUPS } from "../data/profile";
 
 const WhatIDo = () => {
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -9,21 +9,15 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
-      });
-    }
-    return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
-    };
+    if (!ScrollTrigger.isTouch) return;
+    const cleanups = containerRef.current.map((container) => {
+      if (!container) return undefined;
+      const onClick = () => handleClick(container);
+      container.classList.remove("what-noTouch");
+      container.addEventListener("click", onClick);
+      return () => container.removeEventListener("click", onClick);
+    });
+    return () => cleanups.forEach((cleanup) => cleanup?.());
   }, []);
   return (
     <div className="whatIDO">
@@ -91,17 +85,17 @@ const WhatIDo = () => {
               <h3>RESEARCH & ANALYSIS</h3>
               <h4>Exploring patterns, models, and systems</h4>
               <p>
-                I like building from fundamentals: reading deeply, testing ideas,
-                and turning analysis into practical work that can be shared or shipped.
+                Reading deeply, testing claims and checking data: cryptanalysis,
+                data-leakage audits and forecasting models.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                {SKILLS.slice(0, 6).map((skill) => (
+                {SKILL_GROUPS.research.map((skill) => (
                   <div className="what-tags" key={skill}>{skill}</div>
                 ))}
               </div>
-              <div className="what-arrow"></div>
             </div>
+            <div className="what-arrow"></div>
           </div>
           <div
             className="what-content what-noTouch"
@@ -125,17 +119,17 @@ const WhatIDo = () => {
               <h3>BUILD &amp; SHIP</h3>
               <h4>Turning ideas into working software</h4>
               <p>
-                I build the software behind the ideas: full-stack apps, APIs, and
-                experiments that connect research thinking with usable products.
+                Android apps, APIs and ML services, with automated tests and
+                clear documentation.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                {SKILLS.slice(6).map((skill) => (
+                {SKILL_GROUPS.build.map((skill) => (
                   <div className="what-tags" key={skill}>{skill}</div>
                 ))}
               </div>
-              <div className="what-arrow"></div>
             </div>
+            <div className="what-arrow"></div>
           </div>
         </div>
       </div>

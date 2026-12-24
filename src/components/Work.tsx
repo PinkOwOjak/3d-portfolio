@@ -1,57 +1,14 @@
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward } from "react-icons/md";
-
-const projects = [
-  {
-    title: "PolyMTD Keccak Variants",
-    category: "Cryptography · Research · Keccak",
-    tools: "Research-oriented project exploring PolyMTD and Keccak variant behavior for cryptographic experimentation.",
-    image: "/images/polymtd.png",
-    link: "https://pinkowojak.github.io/PolyMTD-Keccak-Variants/",
-  },
-  {
-    title: "PRNG Visualizer",
-    category: "Visualization · Randomness · JavaScript",
-    tools: "Interactive visualizer for comparing pseudo-random number generator behavior and output patterns.",
-    image: "/images/prng-visualizer.png",
-    link: "https://pinkowojak.github.io/PRNG-Visualizer/",
-  },
-  {
-    title: "Skincare Tracker",
-    category: "Health · Tracking · Productivity",
-    tools: "A skincare tracking project for logging routines, habits, and personal care progress over time.",
-    image: "/images/skincare-tracker.png",
-    link: "https://pinkowojak.github.io/skincare-tracker/",
-  },
-];
+import { PROJECTS } from "../data/profile";
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
-  );
-
-  const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
+  const total = PROJECTS.length;
+  const step = (by: number) =>
+    setCurrentIndex((index) => (index + by + total) % total);
 
   return (
     <div className="work-section" id="work">
@@ -64,7 +21,7 @@ const Work = () => {
           {/* Navigation Arrows */}
           <button
             className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
+            onClick={() => step(-1)}
             aria-label="Previous project"
             data-cursor="disable"
           >
@@ -72,7 +29,7 @@ const Work = () => {
           </button>
           <button
             className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
+            onClick={() => step(1)}
             aria-label="Next project"
             data-cursor="disable"
           >
@@ -87,21 +44,28 @@ const Work = () => {
                 transform: `translateX(-${currentIndex * 100}%)`,
               }}
             >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
+              {PROJECTS.map((project, index) => (
+                <div
+                  className="carousel-slide"
+                  key={project.title}
+                  // keeps off-screen slides out of the tab order
+                  style={{
+                    visibility:
+                      Math.abs(index - currentIndex) > 1 ? "hidden" : "visible",
+                  }}
+                  aria-hidden={index !== currentIndex}
+                >
                   <div className="carousel-content">
                     <div className="carousel-info">
                       <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
+                        <h3>{String(index + 1).padStart(2, "0")}</h3>
                       </div>
                       <div className="carousel-details">
                         <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
-                        </p>
+                        <p className="carousel-category">{project.category}</p>
                         <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
+                          <span className="tools-label">About this project</span>
+                          <p>{project.description}</p>
                         </div>
                       </div>
                     </div>
@@ -110,6 +74,7 @@ const Work = () => {
                         image={project.image}
                         alt={project.title}
                         link={project.link}
+                        focusable={index === currentIndex}
                       />
                     </div>
                   </div>
@@ -120,12 +85,13 @@ const Work = () => {
 
           {/* Dot Indicators */}
           <div className="carousel-dots">
-            {projects.map((_, index) => (
+            {PROJECTS.map((project, index) => (
               <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
-                onClick={() => goToSlide(index)}
+                key={project.title}
+                className={`carousel-dot ${
+                  index === currentIndex ? "carousel-dot-active" : ""
+                }`}
+                onClick={() => setCurrentIndex(index)}
                 aria-label={`Go to project ${index + 1}`}
                 data-cursor="disable"
               />

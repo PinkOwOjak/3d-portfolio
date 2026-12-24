@@ -6,7 +6,7 @@ export function setCharTimeline(
   camera: THREE.PerspectiveCamera
 ) {
   let intensity: number = 0;
-  setInterval(() => {
+  const flicker = setInterval(() => {
     intensity = Math.random();
   }, 200);
   const tl1 = gsap.timeline({
@@ -36,10 +36,11 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
-  let screenLight: any, monitor: any;
-  character?.children.forEach((object: any) => {
+  type Part = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+  let screenLight!: Part, monitor!: Part;
+  (character?.children as Part[] | undefined)?.forEach((object) => {
     if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
+      (object.children as Part[]).forEach((child) => {
         child.material.transparent = true;
         child.material.opacity = 0;
         if (child.material.name === "Material.018") {
@@ -60,7 +61,7 @@ export function setCharTimeline(
       screenLight = object;
     }
   });
-  let neckBone = character?.getObjectByName("spine005");
+  const neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
       tl1
@@ -135,6 +136,7 @@ export function setCharTimeline(
       tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
     }
   }
+  return () => clearInterval(flicker);
 }
 
 export function setAllTimeline() {

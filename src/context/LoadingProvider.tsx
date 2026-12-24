@@ -2,7 +2,7 @@ import {
   createContext,
   PropsWithChildren,
   useContext,
-  useEffect,
+  useMemo,
   useState,
 } from "react";
 import Loading from "../components/Loading";
@@ -13,18 +13,17 @@ interface LoadingType {
   setLoading: (percent: number) => void;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
   const [isLoading, setIsLoading] = useState(true);
   const [loading, setLoading] = useState(0);
 
-  const value = {
-    isLoading,
-    setIsLoading,
-    setLoading,
-  };
-  useEffect(() => {}, [loading]);
+  const value = useMemo(
+    () => ({ isLoading, setIsLoading, setLoading }),
+    [isLoading]
+  );
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>
@@ -34,6 +33,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLoading = () => {
   const context = useContext(LoadingContext);
   if (!context) {

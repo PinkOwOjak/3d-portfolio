@@ -21,7 +21,18 @@ const completeIfPastTrigger = (anim: gsap.core.Animation) => {
 
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if (window.innerWidth < 900) return;
+  if (window.innerWidth < 900) {
+    // Undo any earlier split so narrow screens show plain, visible text.
+    document
+      .querySelectorAll<ParaElement>(".para, .title")
+      .forEach((element) => {
+        element.anim?.progress(1).kill();
+        element.split?.revert();
+        element.anim = undefined;
+        element.split = undefined;
+      });
+    return;
+  }
   const paras: NodeListOf<ParaElement> = document.querySelectorAll(".para");
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
 
@@ -86,6 +97,4 @@ export default function setSplitText() {
     );
     completeIfPastTrigger(title.anim);
   });
-
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
 }
